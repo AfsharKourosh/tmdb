@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:tmdb/core/components/main_button.dart';
-import '../utils/file_utility.dart';
 
 class LargeErrorContainer extends StatelessWidget {
   final String? titleActionButton;
@@ -38,12 +37,19 @@ class LargeErrorContainer extends StatelessWidget {
           activeLargeButton
               ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: MainButton(title: titleActionButton!, onPressed: onPressed),
+                  child: MainButton(
+                    title: titleActionButton!,
+                    onPressed: onPressed,
+                  ),
                 )
               : svgActionButton != null
               ? Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: MainButton(title: titleActionButton!, onPressed: onPressed, svgButton: svgActionButton),
+                  child: MainButton(
+                    title: titleActionButton!,
+                    onPressed: onPressed,
+                    svgButton: svgActionButton,
+                  ),
                 )
               : const SizedBox(),
         ],

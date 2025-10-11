@@ -1,6 +1,4 @@
 import 'package:tmdb/core/network/network_client.dart';
-import 'package:tmdb/features/movie_detail/data/models/movie_detail_model.dart';
-import 'package:tmdb/features/movie_detail/domain/entities/movie_detail.dart';
 import 'package:tmdb/features/movie_list/data/models/movie_model.dart';
 import 'package:tmdb/features/movie_list/domain/entities/movie_entity.dart';
 
@@ -15,7 +13,10 @@ class SearchRemoteDataSourceImpl implements SearchRemoteDataSource {
 
   @override
   Future<List<Movie>> searchMovies(String query) async {
-    final response = await client.get('/search/movie', queryParameters: {'query': query});
+    final response = await client.get(
+      '/search/movie',
+      queryParameters: {'query': query},
+    );
     final results = response.data['results'] as List;
     return results.map((json) => MovieModel.fromJson(json)).toList();
   }

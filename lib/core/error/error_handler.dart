@@ -22,7 +22,6 @@ class ErrorHandler {
         return ServerException("Request cancelled");
 
       case DioExceptionType.unknown:
-      default:
         return ServerException(error.message ?? "Unknown Dio error");
     }
   }

@@ -8,22 +8,27 @@ part 'movie_model.g.dart';
 class MovieModel extends Movie {
   @override
   @HiveField(0)
+  // ignore: overridden_fields
   final int id;
 
   @override
   @HiveField(1)
+  // ignore: overridden_fields
   final String title;
 
   @override
   @HiveField(2)
+  // ignore: overridden_fields
   final String posterPath;
 
   @override
   @HiveField(3)
+  // ignore: overridden_fields
   final double voteAverage;
 
   @override
   @HiveField(4)
+  // ignore: overridden_fields
   final String overview;
 
   const MovieModel({
@@ -32,7 +37,13 @@ class MovieModel extends Movie {
     required this.posterPath,
     required this.voteAverage,
     required this.overview,
-  }) : super(id: id, title: title, posterPath: posterPath, voteAverage: voteAverage, overview: overview);
+  }) : super(
+         id: id,
+         title: title,
+         posterPath: posterPath,
+         voteAverage: voteAverage,
+         overview: overview,
+       );
 
   factory MovieModel.fromJson(Map<String, dynamic> json) {
     return MovieModel(
